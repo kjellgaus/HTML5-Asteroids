@@ -381,7 +381,7 @@ Ship = function () {
 
   this.postMove = this.wrapPostMove;
 
-  this.collidesWith = ["asteroid", "bigalien", "alienbullet"];
+  this.collidesWith = ["cat", "bigalien", "alienbullet"];
 
   this.preMove = function (delta) {
     if (KEY_STATUS.left) {
@@ -475,7 +475,7 @@ BigAlien = function () {
                              -8, 4]);
   this.children.bottom.visible = true;
 
-  this.collidesWith = ["asteroid", "ship", "bullet"];
+  this.collidesWith = ["cat", "ship", "bullet"];
 
   this.bridgesH = false;
 
@@ -636,17 +636,23 @@ AlienBullet = function () {
 AlienBullet.prototype = new Bullet();
 
 Asteroid = function () {
-  this.init("asteroid",
-            [-10,   0,
-              -5,   7,
-              -3,   4,
-               1,  10,
-               5,   4,
-              10,   0,
-               5,  -6,
-               2, -10,
-              -4, -10,
-              -4,  -5]);
+  this.init("cat",
+            [-8,  -8,  // left ear outer
+             -6, -12,  // left ear tip
+             -4,  -8,  // left ear inner
+             -3,  -6,  // head top left
+              3,  -6,  // head top right
+              4,  -8,  // right ear inner
+              6, -12,  // right ear tip
+              8,  -8,  // right ear outer
+              7,  -4,  // head right
+              6,   2,  // body right top
+              4,   8,  // body right bottom
+              2,  10,  // tail right
+             -2,  10,  // tail left
+             -4,   8,  // body left bottom
+             -6,   2,  // body left top
+             -7,  -4]);
 
   this.visible = true;
   this.scale = 6;
@@ -926,7 +932,7 @@ Game = {
     },
     start: function () {
       for (var i = 0; i < Game.sprites.length; i++) {
-        if (Game.sprites[i].name == 'asteroid') {
+        if (Game.sprites[i].name == 'cat') {
           Game.sprites[i].die();
         } else if (Game.sprites[i].name == 'bullet' ||
                    Game.sprites[i].name == 'bigalien') {
@@ -956,7 +962,7 @@ Game = {
     },
     run: function () {
       for (var i = 0; i < Game.sprites.length; i++) {
-        if (Game.sprites[i].name == 'asteroid') {
+        if (Game.sprites[i].name == 'cat') {
           break;
         }
       }
